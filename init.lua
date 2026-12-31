@@ -1,2 +1,2 @@
-require("zuhengdav.core") -- core neovim setup
-require("zuhengdav.lazy") -- all lazy.nvim setup (including plugins)
+-- bootstrap lazy.nvim, LazyVim and your plugins
+require("config.lazy")
