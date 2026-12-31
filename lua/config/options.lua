@@ -3,6 +3,7 @@ require("config.remote_clipboard").setup()
 
 vim.g.maplocalleader = " "
 vim.opt.relativenumber = false
+vim.opt.conceallevel = 0
 vim.g.autoformat = false
 
 -- Indentation & editing
