@@ -3,6 +3,10 @@
 
 local map = vim.keymap.set
 
+-- Free <leader>l for VimTeX (<Space>ll, <Space>lv, ...) and move Lazy UI to <leader>L
+pcall(vim.keymap.del, "n", "<leader>l")
+map("n", "<leader>L", "<cmd>Lazy<cr>", { desc = "Lazy" })
+
 -- Clear search highlight
 map("n", "//", "<cmd>nohlsearch<cr>", { desc = "Clear Search Highlight" })
 
