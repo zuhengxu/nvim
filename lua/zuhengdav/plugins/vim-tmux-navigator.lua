@@ -1,16 +1,18 @@
 return {
-
-    {
-        "christoomey/vim-tmux-navigator",
-        config = function()
-            -- disable the default key mappings
-            vim.g.tmux_navigator_no_mappings = 1
-
-            local opts = { noremap = true, silent = true }
-            vim.api.nvim_set_keymap('n', '<C-Left>', ':TmuxNavigateLeft<CR>', opts)
-            vim.api.nvim_set_keymap('n', '<C-Down>', ':TmuxNavigateDown<CR>', opts)
-            vim.api.nvim_set_keymap('n', '<C-Up>', ':TmuxNavigateUp<CR>', opts)
-            vim.api.nvim_set_keymap('n', '<C-Right>', ':TmuxNavigateRight<CR>', opts)
-        end
-    },
+	{
+		"christoomey/vim-tmux-navigator",
+		cmd = {
+			"TmuxNavigateLeft",
+			"TmuxNavigateDown",
+			"TmuxNavigateUp",
+			"TmuxNavigateRight",
+			"TmuxNavigatePrevious",
+		},
+		keys = {
+			{ "<C-Left>", "<cmd>TmuxNavigateLeft<cr>", desc = "Window/Tmux: Navigate Left" },
+			{ "<C-Down>", "<cmd>TmuxNavigateDown<cr>", desc = "Window/Tmux: Navigate Down" },
+			{ "<C-Up>", "<cmd>TmuxNavigateUp<cr>", desc = "Window/Tmux: Navigate Up" },
+			{ "<C-Right>", "<cmd>TmuxNavigateRight<cr>", desc = "Window/Tmux: Navigate Right" },
+		},
+	},
 }

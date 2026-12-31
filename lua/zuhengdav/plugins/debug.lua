@@ -21,12 +21,11 @@ return {
 	{
 		"mfussenegger/nvim-dap",
 		config = function()
-			-- Define dap mappings here
-			vim.api.nvim_set_keymap(
+			vim.keymap.set(
 				"n",
 				"<leader>db",
 				"<cmd>DapToggleBreakpoint<CR>",
-				{ noremap = true, silent = true }
+				{ noremap = true, silent = true, desc = "DAP: Toggle Breakpoint" }
 			)
 		end,
 	},

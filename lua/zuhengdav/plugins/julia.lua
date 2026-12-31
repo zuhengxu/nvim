@@ -10,22 +10,21 @@ return {
 	{
 		--formatter
 		"kdheepak/JuliaFormatter.vim",
-		lazy = false,
-		filetypes = { "julia" },
+		ft = "julia",
 		config = function()
 			-- Normal mode mapping
-			vim.api.nvim_set_keymap(
+			vim.keymap.set(
 				"n",
 				"<localleader>fj",
 				":JuliaFormatterFormat<CR>",
-				{ noremap = true, silent = true }
+				{ noremap = true, silent = true, desc = "Format Julia file" }
 			)
 			-- Visual mode mapping
-			vim.api.nvim_set_keymap(
+			vim.keymap.set(
 				"v",
 				"<localleader>fj",
 				":JuliaFormatterFormat<CR>",
-				{ noremap = true, silent = true }
+				{ noremap = true, silent = true, desc = "Format Julia selection" }
 			)
 		end,
 	},

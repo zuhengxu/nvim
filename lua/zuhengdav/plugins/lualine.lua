@@ -22,10 +22,6 @@ return {
 			},
 			lualine_c = { "filename" },
 			lualine_x = {
-				{
-					"copilot", -- I added copilot here
-					show_colors = true,
-				},
 				"encoding",
 				"fileformat",
 				"filetype",
