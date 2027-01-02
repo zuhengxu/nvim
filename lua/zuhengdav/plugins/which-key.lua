@@ -59,12 +59,13 @@ return {
 
       -- Document existing key chains
       spec = {
-        { '<leader>s', group = '[S]earch' },
-        { '<leader>t', group = '[T]oggle' },
-        { '<leader>f', group = '[F]ind / [F]ormat / Tmux' },
-        { '<leader>d', group = '[D]ebug / [D]ocument' },
-        { '<leader>w', group = '[W]orkspace' },
+        { '<leader>c', group = '[C]ode' },
+        { '<leader>f', group = '[F]ind / [F]iles' },
         { '<leader>h', group = '[H]arpoon' },
+        { '<leader>l', group = 'VimTeX ([L]aTeX)' },
+        { '<leader>r', group = '[R]eplace' },
+        { '<leader>s', group = '[S]earch' },
+        { '<leader>u', group = '[U]I / Toggle' },
       },
     },
   },

@@ -1,3 +1,5 @@
+vim.g.have_nerd_font = true
+
 vim.opt.nu = true
 vim.opt.relativenumber = true
 
@@ -46,8 +48,16 @@ vim.o.termguicolors = true
 -- Set completeopt to have a better completion experience
 vim.o.completeopt = "menuone,noselect"
 
--- define the spell file location
+-- define the spell file location and enable built-in spellcheck for TeX/Markdown
+vim.opt.spelllang = "en_us"
 vim.opt.spellfile = vim.fn.stdpath("config") .. "/spell/en.utf-8.add"
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = { "tex", "plaintex", "markdown" },
+	callback = function()
+		vim.opt_local.spell = true
+	end,
+	desc = "Enable built-in spellchecking for TeX and Markdown",
+})
 
 -- close quick fix vimtex (open with :copen)
 vim.g.vimtex_quickfix_mode = 0

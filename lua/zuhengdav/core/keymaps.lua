@@ -1,98 +1,68 @@
 -- [[ Basic Keymaps ]]
 -- Set <space> as the leader key
--- See `:help mapleader`
---  NOTE: Must happen before plugins are required (otherwise wrong leader will be used)
+-- NOTE: Must happen before plugins are required (otherwise wrong leader will be used)
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
--- jump back to lua
-vim.keymap.set("n", "<leader>pv", vim.cmd.Ex)
+local map = vim.keymap.set
 
--- //: clear search
-vim.keymap.set("n", "//", "<esc>:noh<cr>")
+-- Prevent <Space> from moving cursor in normal/visual mode
+map({ "n", "v" }, "<Space>", "<Nop>", { silent = true })
 
--- Keymaps for better default experience
--- See `:help vim.keymap.set()`
-vim.keymap.set({ "n", "v" }, "<Space>", "<Nop>", { silent = true })
+-- Free <leader>l for VimTeX (<Space>ll, <Space>lv, ...) and put Lazy UI on <leader>L
+map("n", "<leader>L", "<cmd>Lazy<cr>", { desc = "Lazy" })
 
--- Remap for dealing with word wrap
-vim.keymap.set("n", "k", "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true })
-vim.keymap.set("n", "j", "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true })
+-- Clear search highlight
+map("n", "//", "<cmd>nohlsearch<cr>", { desc = "Clear Search Highlight" })
 
--- from theprimeagen
-vim.keymap.set("v", "<C-j>", ":m '>+1<CR>gv=gv")
-vim.keymap.set("v", "<C-k>", ":m '<-2<CR>gv=gv")
+-- Better vertical movement on wrapped lines
+map("n", "k", "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true })
+map("n", "j", "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true })
 
-vim.keymap.set("n", "J", "mzJ`z")
-vim.keymap.set("n", "<C-d>", "<C-d>zz")
-vim.keymap.set("n", "<C-u>", "<C-u>zz")
-vim.keymap.set("n", "n", "nzzzv")
-vim.keymap.set("n", "N", "Nzzzv")
+-- Move selected lines up/down in visual mode
+map("v", "<C-j>", ":m '>+1<CR>gv=gv", { desc = "Move Selection Down" })
+map("v", "<C-k>", ":m '<-2<CR>gv=gv", { desc = "Move Selection Up" })
 
+-- Keep cursor centered during jumps and line joins
+map("n", "J", "mzJ`z", { desc = "Join Line (Keep Cursor)" })
+map("n", "<C-d>", "<C-d>zz", { desc = "Scroll Down Centered" })
+map("n", "<C-u>", "<C-u>zz", { desc = "Scroll Up Centered" })
+map("n", "n", "nzzzv", { desc = "Next Search Result Centered" })
+map("n", "N", "Nzzzv", { desc = "Prev Search Result Centered" })
 
--- using handy way to get into normal mode in nvim terminal
-vim.keymap.set("t", [[<C-\>]], [[<C-\><C-n>]])
+-- Clipboard & black-hole helpers (aligned with omarchy)
+map("x", "<leader>p", [["_dP]], { desc = "Paste Without Yanking" })
+map({ "n", "v" }, "<leader>y", [["+y]], { desc = "Yank to System Clipboard" })
+map("n", "<leader>Y", [["+Y]], { desc = "Yank Line to System Clipboard" })
+map({ "n", "v" }, "<leader>d", [["_d]], { desc = "Delete to Black Hole" })
 
--- greatest remap ever: in visual mode, use <leader>p to copy to sys clipboard
-vim.keymap.set("x", "<leader>p", [["_dP]])
+-- Quickfix & location list navigation
+map("n", "<C-k>", "<cmd>cnext<CR>zz", { desc = "Next Quickfix Item" })
+map("n", "<C-j>", "<cmd>cprev<CR>zz", { desc = "Prev Quickfix Item" })
+map("n", "<leader>k", "<cmd>lnext<CR>zz", { desc = "Next Location List Item" })
+map("n", "<leader>j", "<cmd>lprev<CR>zz", { desc = "Prev Location List Item" })
 
--- next greatest remap ever : yank to system slipboard
-vim.keymap.set({ "n", "v" }, "<leader>y", [["+y]])
-vim.keymap.set("n", "<leader>Y", [["+Y]])
+-- Insert / terminal / file helpers
+map("i", "<C-c>", "<Esc>", { desc = "Exit Insert Mode" })
+map("n", "Q", "<nop>", { desc = "Disable Ex Mode" })
+map("t", [[<C-\>]], [[<C-\><C-n>]], { desc = "Exit Terminal Mode" })
+map("n", "<leader>rw", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], { desc = "[R]eplace [W]ord in File" })
+map("n", "<leader>x", "<cmd>!chmod +x %<CR>", { silent = true, desc = "Make Current File Executable" })
 
-vim.keymap.set({ "n", "v" }, "<leader>d", [["_d]])
-
--- remap Ctrl-c to Esc
-vim.keymap.set("i", "<C-c>", "<Esc>")
-
--- never press Q
-vim.keymap.set("n", "Q", "<nop>")
-
--- uncomment the line below after installing tmux
--- vim.keymap.set("n", "<C-f>", "<cmd>silent !tmux neww tmux-sessionizer<CR>")
-vim.keymap.set("n", "<C-f>", "<cmd>:silent !tmux new-window<CR>")
-vim.keymap.set("n", "<leader>fv", "<cmd>:silent !tmux split-window -v<CR>")
-vim.keymap.set("n", "<leader>fh", "<cmd>:silent !tmux split-window -h<CR>")
-
-vim.keymap.set("n", "<C-k>", "<cmd>cnext<CR>zz")
-vim.keymap.set("n", "<C-j>", "<cmd>cprev<CR>zz")
-vim.keymap.set("n", "<leader>k", "<cmd>lnext<CR>zz")
-vim.keymap.set("n", "<leader>j", "<cmd>lprev<CR>zz")
-
-vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
-vim.keymap.set("n", "<leader>x", "<cmd>!chmod +x %<CR>", { silent = true })
-
-
---- jumping between todo list
-vim.keymap.set("n", "]t", function()
+-- Todo-comments navigation
+map("n", "]t", function()
 	require("todo-comments").jump_next()
-end, { desc = "Next todo comment" })
-
-vim.keymap.set("n", "[t", function()
+end, { desc = "Next Todo Comment" })
+map("n", "[t", function()
 	require("todo-comments").jump_prev()
-end, { desc = "Previous todo comment" })
-
--- You can also specify a list of valid jump keywords
---
--- vim.keymap.set("n", "]t", function()
--- 	require("todo-comments").jump_next({ keywords = { "ERROR", "WARNING" } })
--- end, { desc = "Next error/warning todo comment" })
---
-
-
-
+end, { desc = "Previous Todo Comment" })
 
 -- [[ Basic Autocommands ]]
---  See `:help lua-guide-autocommands`
-
--- Highlight when yanking (copying) text
---  Try it with `yap` in normal mode
---  See `:help vim.hl.on_yank()`
-vim.api.nvim_create_autocmd('TextYankPost', {
-  desc = 'Highlight when yanking (copying) text',
-  group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
-  callback = function()
-    vim.hl.on_yank()
-  end,
+-- Highlight when yanking text
+vim.api.nvim_create_autocmd("TextYankPost", {
+	desc = "Highlight when yanking (copying) text",
+	group = vim.api.nvim_create_augroup("kickstart-highlight-yank", { clear = true }),
+	callback = function()
+		vim.hl.on_yank()
+	end,
 })
-
