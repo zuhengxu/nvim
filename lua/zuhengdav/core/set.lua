@@ -59,9 +59,6 @@ vim.api.nvim_create_autocmd("FileType", {
 	desc = "Enable built-in spellchecking for TeX and Markdown",
 })
 
--- close quick fix vimtex (open with :copen)
-vim.g.vimtex_quickfix_mode = 0
-
 -- settings for Julia: Highlight column 93 to help maintain the 92 character line limit
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = "julia",
