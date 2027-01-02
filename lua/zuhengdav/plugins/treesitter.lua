@@ -37,7 +37,7 @@ return {
 				group = vim.api.nvim_create_augroup("treesitter-start", { clear = true }),
 				callback = function(args)
 					local ft = vim.bo[args.buf].filetype
-					if ft == "" then
+					if ft == "" or ft == "tex" or ft == "plaintex" then
 						return
 					end
 					if pcall(vim.treesitter.start, args.buf) then
